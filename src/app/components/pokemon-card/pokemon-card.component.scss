@@ -1,0 +1,227 @@
+.pokemon-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.header-left {
+    flex: 1;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-transform: capitalize;
+    margin-bottom: 6px;
+
+    &[data-type='fire'] {
+        background-color: #dc3545;
+    }
+
+    &[data-type='electric'] {
+        background-color: #ffc107;
+        color: #333;
+    }
+
+    &[data-type='ghost'] {
+        background-color: #6f42c1;
+    }
+
+    &[data-type='normal'] {
+        background-color: #6c757d;
+    }
+
+    &[data-type='water'] {
+        background-color: #0dcaf0;
+        color: #333;
+    }
+
+    &[data-type='grass'] {
+        background-color: #198754;
+    }
+
+    &[data-type='poison'] {
+        background-color: #a855f7;
+    }
+
+    &[data-type='flying'] {
+        background-color: #a5b4fc;
+        color: #333;
+    }
+
+    &[data-type='bug'] {
+        background-color: #84cc16;
+        color: #333;
+    }
+
+    &[data-type='psychic'] {
+        background-color: #ec4899;
+    }
+
+    &[data-type='rock'] {
+        background-color: #78716c;
+    }
+
+    &[data-type='ground'] {
+        background-color: #d97706;
+    }
+
+    &[data-type='fairy'] {
+        background-color: #fbbf24;
+        color: #333;
+    }
+
+    &[data-type='fighting'] {
+        background-color: #dc2626;
+    }
+
+    &[data-type='steel'] {
+        background-color: #71717a;
+    }
+
+    &[data-type='ice'] {
+        background-color: #67e8f9;
+        color: #333;
+    }
+
+    &[data-type='dragon'] {
+        background-color: #7c3aed;
+    }
+
+    &[data-type='dark'] {
+        background-color: #1f2937;
+    }
+}
+
+.trophy {
+    font-size: 16px;
+    margin-left: 6px;
+}
+
+.pokemon-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 6px 0 3px 0;
+    color: #1f2937;
+}
+
+.ado-label {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.header-right {
+    margin-left: 12px;
+}
+
+.pokemon-sprite {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.card-body {
+    flex: 1;
+}
+
+.stats-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.stat-col {
+    text-align: center;
+    flex: 1;
+    background-color: #f9fafb;
+    border-radius: 6px;
+    padding: 8px 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 3px;
+}
+
+.stat-value {
+    font-size: 22px;
+    font-weight: 700;
+
+    &.win {
+        color: #16a34a;
+    }
+
+    &.loss {
+        color: #dc2626;
+    }
+
+    &.tie {
+        color: #2563eb;
+    }
+}
+
+.win-rate-section {
+    margin-top: auto;
+}
+
+.win-rate-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.win-rate-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.win-rate-percentage {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.progress-bar-container {
+    height: 6px;
+    background-color: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+    border-radius: 3px;
+
+    &.high {
+        background-color: #16a34a;
+    }
+
+    &.medium {
+        background-color: #3b82f6;
+    }
+
+    &.low {
+        background-color: #eab308;
+    }
+}

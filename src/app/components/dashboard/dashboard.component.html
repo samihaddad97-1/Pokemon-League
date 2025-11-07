@@ -1,0 +1,75 @@
+<div class="container py-4">
+    <div class="text-center mb-4">
+        <span class="badge bg-light text-dark px-3 py-2">Tournament Statistics</span>
+        <h1 class="display-5 fw-bold mt-2">Pokémon League</h1>
+        <p class="text-secondary mb-0">
+            Explore performance statistics from the latest Pokémon tournament. Sort by different
+            metrics to see who's leading the competition.
+        </p>
+    </div>
+
+    <!-- Sorting Controls -->
+    <div class="row g-3 justify-content-center mb-4" [formGroup]="form">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <label class="form-label">Sort by</label>
+            <select class="form-select" formControlName="sortBy">
+                <option value="wins">Wins</option>
+                <option value="losses">Losses</option>
+                <option value="ties">Ties</option>
+                <option value="winRate">Win Rate</option>
+                <option value="name">Name</option>
+                <option value="id">ID</option>
+            </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <label class="form-label">Direction</label>
+            <select class="form-select" formControlName="direction">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+            <button class="btn btn-primary w-100" (click)="simulateTournament()">
+                Simulate Tournament
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="d-flex justify-content-center my-4" *ngIf="loading$ | async">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Error Message -->
+    <div class="row justify-content-center my-4" *ngIf="error$ | async as errorMessage">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="alert alert-danger d-flex align-items-center" role="alert">
+                <svg
+                    class="bi flex-shrink-0 me-2"
+                    width="24"
+                    height="24"
+                    fill="currentColor"
+                    viewBox="0 0 16 16"
+                >
+                </svg>
+                <div><strong>Error!</strong> {{ errorMessage }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pokémon Grid -->
+    <div class="row g-3" *ngIf="!(loading$ | async) && !(error$ | async)">
+        <div
+            class="col-12 col-sm-6 col-lg-4 col-xl-3"
+            *ngFor="let pokemon of pokemons$ | async; trackBy: trackById"
+        >
+            <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+        </div>
+    </div>
+</div>
