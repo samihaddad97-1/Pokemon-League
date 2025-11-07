@@ -23,8 +23,6 @@ npm install
 
 ```bash
 npm start
-# or
-ng serve
 ```
 
 ## Running Tests
